@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMELAB_PROJECTS // CYBER_JOURNAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { display: ['Chakra Petch', 'sans-serif'], mono: ['Share Tech Mono', 'monospace'] },
+                    colors: {
+                        void: '#050505', panel: '#0a0a0a', surface: '#111111', chrome: '#e5e5e5',
+                        acid: '#ccff00', acidDim: 'rgba(204, 255, 0, 0.1)',
+                        signal: '#ff2a2a', signalDim: 'rgba(255, 42, 42, 0.1)',
+                        ice: '#00f0ff', iceDim: 'rgba(0, 240, 255, 0.1)',
+                    },
+                    backgroundImage: { 'grid-pattern': "linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px)" },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e5e5e5; cursor: crosshair; }
+        ::selection { background-color: #ccff00; color: #000; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #ccff00; }
+        .clip-notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+    </style>
+</head>
+<body class="antialiased font-mono">
+    <div class="fixed inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-[0.07] pointer-events-none z-0"></div>
+    <div class="flex min-h-screen relative z-10">
+        <aside class="w-64 fixed h-full border-r border-white/10 bg-void hidden md:flex flex-col z-50">
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-acid text-black flex items-center justify-center font-bold font-display text-xl clip-notch">Σ</div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg tracking-wider text-chrome">CYBER_JOURNAL</h1>
+                        <p class="text-xs text-gray-500 tracking-[0.2em]">BUILD // HACK // LOG</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-6 space-y-8 px-6">
+                <div>
+                    <h3 class="text-xs font-bold text-acid mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="flag" class="w-3 h-3"></i> CTF Writeups
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="index.html#tryhackme" class="block py-1 hover:text-chrome hover:pl-2 transition-all">TryHackMe</a></li>
+                        <li><a href="index.html#hackthebox" class="block py-1 hover:text-chrome hover:pl-2 transition-all">HackTheBox</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-ice mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="server" class="w-3 h-3"></i> Homelab
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="homelab-infrastructure.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Infrastructure</a></li>
+                        <li><a href="homelab-projects.html" class="block py-1 text-chrome pl-2 border-l border-ice">Projects</a></li>
+                        <li><a href="homelab-automation.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Automation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-signal mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-3 h-3"></i> Learning
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="study-notes.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Study Notes</a></li>
+                        <li><a href="tools-scripts.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Tools & Scripts</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="p-6 border-t border-white/10 text-xs text-gray-600 font-mono">
+                LAST_UPDATE: <span class="text-acid">2026.01.19</span><br>
+                ENTRIES: <span class="text-ice">24</span>
+            </div>
+        </aside>
+        <main class="md:ml-64 flex-1 p-6 md:p-12 max-w-6xl mx-auto space-y-16">
+            <header class="border-b border-white/10 pb-8">
+                <h2 class="font-display text-4xl md:text-5xl text-ice mb-4">HOMELAB_PROJECTS</h2>
+                <p class="text-gray-400 text-lg font-mono border-l-2 border-ice pl-4">
+                    Security lab environments, monitoring stacks, honeypots, and experimental deployments.
+                </p>
+            </header>
+            <section>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-acid mb-1">5</div>
+                        <div class="text-xs text-gray-500">Active Projects</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-ice mb-1">12</div>
+                        <div class="text-xs text-gray-500">Total Deployments</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-signal mb-1">8</div>
+                        <div class="text-xs text-gray-500">Security Tools</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-chrome mb-1">24/7</div>
+                        <div class="text-xs text-gray-500">Uptime</div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-acid">01 // SECURITY_LAB</h3>
+                </div>
+                <div class="bg-panel border border-white/10 p-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-display text-xl text-chrome">PENTESTING_ENVIRONMENT</h4>
+                        <span class="px-3 py-1 bg-acidDim border border-acid text-acid text-xs">ACTIVE</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Isolated network for security testing with vulnerable machines and attack tools.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-acid text-xs mb-3 font-display">ATTACK_PLATFORM</h5>
+                            <div class="space-y-3">
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <h6 class="text-chrome mb-2">Kali Linux VM</h6>
+                                    <p class="text-xs text-gray-400">8GB RAM, 100GB disk, all tools updated</p>
+                                </div>
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <h6 class="text-chrome mb-2">Parrot OS VM</h6>
+                                    <p class="text-xs text-gray-400">4GB RAM, alternative tools and frameworks</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h5 class="text-ice text-xs mb-3 font-display">TARGET_MACHINES</h5>
+                            <div class="space-y-3">
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <h6 class="text-chrome mb-2">Metasploitable 3</h6>
+                                    <p class="text-xs text-gray-400">Linux/Windows vulnerable targets</p>
+                                </div>
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <h6 class="text-chrome mb-2">DVWA / bWAPP</h6>
+                                    <p class="text-xs text-gray-400">Web application testing platforms</p>
+                                </div>
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <h6 class="text-chrome mb-2">HackTheBox VMs</h6>
+                                    <p class="text-xs text-gray-400">Retired machines for offline practice</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-ice">02 // MONITORING_STACK</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-panel border border-white/10 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-lg text-chrome">ELK_STACK</h4>
+                            <span class="px-3 py-1 bg-iceDim border border-ice text-ice text-xs">DEPLOYED</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Centralized logging for all homelab services using Elasticsearch, Logstash, and Kibana.</p>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-lg font-bold text-ice mb-1">2.4M</div>
+                                <div class="text-xs text-gray-500">Logs/Day</div>
+                            </div>
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-lg font-bold text-acid mb-1">18</div>
+                                <div class="text-xs text-gray-500">Data Sources</div>
+                            </div>
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-lg font-bold text-signal mb-1">45GB</div>
+                                <div class="text-xs text-gray-500">Index Size</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-lg text-chrome">PROMETHEUS_+_GRAFANA</h4>
+                            <span class="px-3 py-1 bg-acidDim border border-acid text-acid text-xs">ACTIVE</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Metrics collection and visualization for infrastructure monitoring.</p>
+                        <div class="flex gap-2 flex-wrap">
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Node Exporter</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">cAdvisor</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Alertmanager</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-signal">03 // HONEYPOT_NETWORK</h3>
+                </div>
+                <div class="bg-panel border border-white/10 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h4 class="font-display text-lg text-chrome">T-POT_DEPLOYMENT</h4>
+                        <span class="px-3 py-1 bg-signalDim border border-signal text-signal text-xs">MONITORING</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6">Multi-honeypot platform capturing real-world attack patterns and malware samples.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h5 class="text-signal text-xs mb-3 font-display">HONEYPOTS_ACTIVE</h5>
+                            <ul class="space-y-2 text-xs">
+                                <li class="flex items-center justify-between bg-surface border border-white/10 p-2">
+                                    <span class="text-gray-400">Cowrie (SSH/Telnet)</span>
+                                    <span class="text-acid">ACTIVE</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-surface border border-white/10 p-2">
+                                    <span class="text-gray-400">Dionaea (Malware)</span>
+                                    <span class="text-acid">ACTIVE</span>
+                                </li>
+                                <li class="flex items-center justify-between bg-surface border border-white/10 p-2">
+                                    <span class="text-gray-400">Honeytrap (Services)</span>
+                                    <span class="text-acid">ACTIVE</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h5 class="text-signal text-xs mb-3 font-display">STATISTICS</h5>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between text-gray-400">
+                                    <span>Attacks Captured</span>
+                                    <span class="text-white">12,847</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>Unique IPs</span>
+                                    <span class="text-white">3,421</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>Malware Samples</span>
+                                    <span class="text-white">247</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="pb-16">
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-chrome">04 // OTHER_PROJECTS</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-3">PIHOLE_DNS</h4>
+                        <p class="text-gray-400 text-xs mb-3">Network-wide ad blocking and DNS filtering. Blocking 2.4M domains.</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">DNS</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Ad-blocking</span>
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-3">VAULTWARDEN</h4>
+                        <p class="text-gray-400 text-xs mb-3">Self-hosted password manager for secure credential storage.</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Security</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Bitwarden</span>
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-3">WIREGUARD_VPN</h4>
+                        <p class="text-gray-400 text-xs mb-3">Secure remote access to homelab resources from anywhere.</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">VPN</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Remote Access</span>
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-3">PORTAINER</h4>
+                        <p class="text-gray-400 text-xs mb-3">Docker container management UI for easy deployment and monitoring.</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Docker</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Management</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

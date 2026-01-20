@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOOLS_&_SCRIPTS // CYBER_JOURNAL</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Chakra Petch', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#050505',
+                        panel: '#0a0a0a',
+                        surface: '#111111',
+                        chrome: '#e5e5e5',
+                        acid: '#ccff00',
+                        acidDim: 'rgba(204, 255, 0, 0.1)',
+                        signal: '#ff2a2a',
+                        signalDim: 'rgba(255, 42, 42, 0.1)',
+                        ice: '#00f0ff',
+                        iceDim: 'rgba(0, 240, 255, 0.1)',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px)",
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            cursor: crosshair;
+        }
+
+        ::selection {
+            background-color: #ccff00;
+            color: #000;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #ccff00; }
+
+        .clip-notch {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }
+
+        .syntax-keyword { color: #ff2a2a; }
+        .syntax-string { color: #ccff00; }
+        .syntax-func { color: #00f0ff; }
+        .syntax-comment { color: #666; font-style: italic; }
+    </style>
+</head>
+<body class="antialiased font-mono">
+
+    <!-- Background Grid -->
+    <div class="fixed inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-[0.07] pointer-events-none z-0"></div>
+
+    <div class="flex min-h-screen relative z-10">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 fixed h-full border-r border-white/10 bg-void hidden md:flex flex-col z-50">
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-acid text-black flex items-center justify-center font-bold font-display text-xl clip-notch">Σ</div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg tracking-wider text-chrome">CYBER_JOURNAL</h1>
+                        <p class="text-xs text-gray-500 tracking-[0.2em]">BUILD // HACK // LOG</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 space-y-8 px-6">
+                
+                <div>
+                    <h3 class="text-xs font-bold text-acid mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="flag" class="w-3 h-3"></i> CTF Writeups
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="index.html#tryhackme" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-acid">TryHackMe</a></li>
+                        <li><a href="index.html#hackthebox" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-acid">HackTheBox</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold text-ice mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="server" class="w-3 h-3"></i> Homelab
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="homelab-infrastructure.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Infrastructure</a></li>
+                        <li><a href="homelab-projects.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Projects</a></li>
+                        <li><a href="homelab-automation.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Automation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold text-signal mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-3 h-3"></i> Learning
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="study-notes.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-signal">Study Notes</a></li>
+                        <li><a href="tools-scripts.html" class="block py-1 text-chrome pl-2 border-l border-signal">Tools & Scripts</a></li>
+                    </ul>
+                </div>
+
+            </nav>
+
+            <div class="p-6 border-t border-white/10 text-xs text-gray-600 font-mono">
+                LAST_UPDATE: <span class="text-acid">2026.01.19</span><br>
+                ENTRIES: <span class="text-ice">24</span>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="md:ml-64 flex-1 p-6 md:p-12 max-w-6xl mx-auto space-y-16">
+            
+            <!-- HEADER -->
+            <header class="border-b border-white/10 pb-8">
+                <h2 class="font-display text-4xl md:text-5xl text-chrome mb-4">TOOLS_&_SCRIPTS</h2>
+                <p class="text-gray-400 text-lg font-mono border-l-2 border-chrome pl-4">
+                    Custom utilities, automation scripts, reconnaissance tools, and penetration testing helpers.
+                </p>
+            </header>
+
+            <!-- SCRIPT CATEGORIES -->
+            <section>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-12">
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-signal mb-1">8</div>
+                        <div class="text-xs text-gray-500">Reconnaissance</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-acid mb-1">6</div>
+                        <div class="text-xs text-gray-500">Exploitation</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-ice mb-1">12</div>
+                        <div class="text-xs text-gray-500">Automation</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-chrome mb-1">4</div>
+                        <div class="text-xs text-gray-500">Post-Exploit</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-acid mb-1">2</div>
+                        <div class="text-xs text-gray-500">CTF Helpers</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECONNAISSANCE SCRIPTS -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-signal">01 // RECONNAISSANCE</h3>
+                </div>
+
+                <!-- Auto Recon -->
+                <div class="bg-panel border border-white/10 mb-6">
+                    <div class="border-b border-white/10 px-6 py-4 bg-surface flex justify-between items-center">
+                        <div>
+                            <h4 class="font-display text-lg text-chrome mb-1">AUTO_RECON.py</h4>
+                            <p class="text-xs text-gray-500 font-mono">Automated reconnaissance wrapper for nmap and gobuster</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-signalDim border border-signal text-signal text-xs">PYTHON</span>
+                            <button class="text-xs text-gray-500 hover:text-white flex items-center gap-1">
+                                <i data-lucide="download" class="w-3 h-3"></i> DOWNLOAD
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="bg-[#0d0d0d] border border-gray-800">
+                            <div class="bg-[#1a1a1a] border-b border-gray-800 px-4 py-2 flex justify-between items-center">
+                                <div class="flex gap-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
+                                </div>
+                                <div class="text-xs font-mono text-gray-500">auto_recon.py</div>
+                            </div>
+                            <div class="p-6 overflow-x-auto">
+                                <pre class="font-mono text-sm leading-relaxed text-gray-300"><code><span class="text-gray-600 select-none mr-4">01</span><span class="syntax-comment">#!/usr/bin/env python3</span>
+<span class="text-gray-600 select-none mr-4">02</span><span class="syntax-keyword">import</span> subprocess
+<span class="text-gray-600 select-none mr-4">03</span><span class="syntax-keyword">import</span> argparse
+<span class="text-gray-600 select-none mr-4">04</span><span class="syntax-keyword">import</span> os
+<span class="text-gray-600 select-none mr-4">05</span>
+<span class="text-gray-600 select-none mr-4">06</span><span class="syntax-keyword">def</span> <span class="syntax-func">nmap_scan</span>(target, output_dir):
+<span class="text-gray-600 select-none mr-4">07</span>    <span class="syntax-string">"""Aggressive nmap scan with version detection"""</span>
+<span class="text-gray-600 select-none mr-4">08</span>    <span class="syntax-keyword">print</span>(<span class="syntax-string">f"[+] Running nmap scan on {target}"</span>)
+<span class="text-gray-600 select-none mr-4">09</span>    cmd = [
+<span class="text-gray-600 select-none mr-4">10</span>        <span class="syntax-string">"nmap"</span>, <span class="syntax-string">"-sV"</span>, <span class="syntax-string">"-sC"</span>, <span class="syntax-string">"-p-"</span>,
+<span class="text-gray-600 select-none mr-4">11</span>        <span class="syntax-string">"-oA"</span>, <span class="syntax-string">f"{output_dir}/nmap_scan"</span>,
+<span class="text-gray-600 select-none mr-4">12</span>        target
+<span class="text-gray-600 select-none mr-4">13</span>    ]
+<span class="text-gray-600 select-none mr-4">14</span>    subprocess.<span class="syntax-func">run</span>(cmd)
+<span class="text-gray-600 select-none mr-4">15</span>
+<span class="text-gray-600 select-none mr-4">16</span><span class="syntax-keyword">def</span> <span class="syntax-func">gobuster_scan</span>(target, wordlist, output_dir):
+<span class="text-gray-600 select-none mr-4">17</span>    <span class="syntax-string">"""Directory brute force with gobuster"""</span>
+<span class="text-gray-600 select-none mr-4">18</span>    <span class="syntax-keyword">print</span>(<span class="syntax-string">f"[+] Running gobuster on {target}"</span>)
+<span class="text-gray-600 select-none mr-4">19</span>    cmd = [
+<span class="text-gray-600 select-none mr-4">20</span>        <span class="syntax-string">"gobuster"</span>, <span class="syntax-string">"dir"</span>,
+<span class="text-gray-600 select-none mr-4">21</span>        <span class="syntax-string">"-u"</span>, <span class="syntax-string">f"http://{target}"</span>,
+<span class="text-gray-600 select-none mr-4">22</span>        <span class="syntax-string">"-w"</span>, wordlist,
+<span class="text-gray-600 select-none mr-4">23</span>        <span class="syntax-string">"-o"</span>, <span class="syntax-string">f"{output_dir}/gobuster_scan.txt"</span>
+<span class="text-gray-600 select-none mr-4">24</span>    ]
+<span class="text-gray-600 select-none mr-4">25</span>    subprocess.<span class="syntax-func">run</span>(cmd)
+<span class="text-gray-600 select-none mr-4">26</span>
+<span class="text-gray-600 select-none mr-4">27</span><span class="syntax-keyword">if</span> __name__ == <span class="syntax-string">"__main__"</span>:
+<span class="text-gray-600 select-none mr-4">28</span>    parser = argparse.<span class="syntax-func">ArgumentParser</span>()
+<span class="text-gray-600 select-none mr-4">29</span>    parser.<span class="syntax-func">add_argument</span>(<span class="syntax-string">"-t"</span>, <span class="syntax-string">"--target"</span>, required=<span class="syntax-keyword">True</span>)
+<span class="text-gray-600 select-none mr-4">30</span>    parser.<span class="syntax-func">add_argument</span>(<span class="syntax-string">"-w"</span>, <span class="syntax-string">"--wordlist"</span>, default=<span class="syntax-string">"/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"</span>)
+<span class="text-gray-600 select-none mr-4">31</span>    args = parser.<span class="syntax-func">parse_args</span>()
+<span class="text-gray-600 select-none mr-4">32</span>    
+<span class="text-gray-600 select-none mr-4">33</span>    output_dir = <span class="syntax-string">f"recon_{args.target}"</span>
+<span class="text-gray-600 select-none mr-4">34</span>    os.<span class="syntax-func">makedirs</span>(output_dir, exist_ok=<span class="syntax-keyword">True</span>)
+<span class="text-gray-600 select-none mr-4">35</span>    
+<span class="text-gray-600 select-none mr-4">36</span>    <span class="syntax-func">nmap_scan</span>(args.target, output_dir)
+<span class="text-gray-600 select-none mr-4">37</span>    <span class="syntax-func">gobuster_scan</span>(args.target, args.wordlist, output_dir)</code></pre>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h5 class="text-xs text-acid mb-2 font-display">USAGE</h5>
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                                python3 auto_recon.py -t 10.10.10.10 -w /usr/share/wordlists/common.txt
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subdomain Finder -->
+                <div class="bg-panel border border-white/10">
+                    <div class="border-b border-white/10 px-6 py-4 bg-surface flex justify-between items-center">
+                        <div>
+                            <h4 class="font-display text-lg text-chrome mb-1">SUBDOMAIN_FINDER.sh</h4>
+                            <p class="text-xs text-gray-500 font-mono">Enumerate subdomains using multiple techniques</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="px-2 py-1 bg-acidDim border border-acid text-acid text-xs">BASH</span>
+                            <button class="text-xs text-gray-500 hover:text-white flex items-center gap-1">
+                                <i data-lucide="download" class="w-3 h-3"></i> DOWNLOAD
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="bg-surface border border-white/10 p-4 text-xs font-mono text-gray-400 mb-4">
+                            # Uses: amass, subfinder, assetfinder, crt.sh<br>
+                            ./subdomain_finder.sh example.com
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Amass</span>
+                            <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Subfinder</span>
+                            <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">crt.sh</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- EXPLOITATION SCRIPTS -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-acid">02 // EXPLOITATION</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Reverse Shell Generator -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">REVERSE_SHELL_GEN</h4>
+                            <p class="text-xs text-gray-500 font-mono">Generate reverse shell payloads</p>
+                        </div>
+                        <div class="p-4">
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400 mb-3">
+                                python3 revshell.py --ip 10.10.14.5 --port 4444 --type bash
+                            </div>
+                            <div class="flex gap-2 flex-wrap">
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Bash</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Python</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">PHP</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">PowerShell</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SQLi Tester -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">SQLI_TESTER</h4>
+                            <p class="text-xs text-gray-500 font-mono">Test for SQL injection vulnerabilities</p>
+                        </div>
+                        <div class="p-4">
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400 mb-3">
+                                python3 sqli_test.py -u http://target.com/login.php -p username,password
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Automated</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Multiple Payloads</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LFI Scanner -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">LFI_SCANNER</h4>
+                            <p class="text-xs text-gray-500 font-mono">Local File Inclusion vulnerability scanner</p>
+                        </div>
+                        <div class="p-4">
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400 mb-3">
+                                python3 lfi_scan.py -u http://target.com/page.php?file=
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Path Traversal</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Log Poisoning</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- XSS Payload Generator -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">XSS_PAYLOADS</h4>
+                            <p class="text-xs text-gray-500 font-mono">Generate XSS payloads with bypass techniques</p>
+                        </div>
+                        <div class="p-4">
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400 mb-3">
+                                python3 xss_gen.py --encode --obfuscate
+                            </div>
+                            <div class="flex gap-2">
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">WAF Bypass</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Encoding</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- AUTOMATION SCRIPTS -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-ice">03 // AUTOMATION</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- CTF Box Setup -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">CTF_BOX_SETUP.sh</h4>
+                            <p class="text-xs text-gray-500 font-mono">Automated environment setup for new CTF boxes</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-400 text-xs mb-3">Creates directory structure, starts listener, launches tmux sessions.</p>
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                                ./ctf_setup.sh 10.10.10.10 boxname
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Note Taker -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">CTF_NOTES.py</h4>
+                            <p class="text-xs text-gray-500 font-mono">Automated note-taking for CTF challenges</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-400 text-xs mb-3">Generates markdown templates with timestamps and command logging.</p>
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                                python3 ctf_notes.py --box analytics --create
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privesc Checker -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">PRIVESC_CHECK.sh</h4>
+                            <p class="text-xs text-gray-500 font-mono">Quick privilege escalation enumeration</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-400 text-xs mb-3">Checks SUID, sudo, cron jobs, capabilities, and more.</p>
+                            <div class="flex gap-2">
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Linux</span>
+                                <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">Fast</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wordlist Generator -->
+                    <div class="bg-panel border border-white/10">
+                        <div class="border-b border-white/10 px-4 py-3 bg-surface">
+                            <h4 class="font-display text-chrome mb-1">WORDLIST_GEN.py</h4>
+                            <p class="text-xs text-gray-500 font-mono">Generate custom wordlists from target info</p>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-gray-400 text-xs mb-3">Creates targeted wordlists based on company name, years, common patterns.</p>
+                            <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                                python3 wordlist_gen.py --company acme --years 2020-2026
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- POST-EXPLOITATION -->
+            <section class="pb-16">
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-chrome">04 // POST-EXPLOITATION</h3>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <div class="bg-panel border border-white/10 p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="font-display text-lg text-chrome mb-2">ENUM_AFTER_ROOT.sh</h4>
+                                <p class="text-xs text-gray-500 font-mono">Post-root enumeration script</p>
+                            </div>
+                            <span class="px-2 py-1 bg-acidDim border border-acid text-acid text-xs">BASH</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Comprehensive enumeration after gaining root access: extract hashes, SSH keys, browser credentials, and sensitive files.</p>
+                        <div class="bg-surface border border-white/10 p-4 text-xs font-mono text-gray-400">
+                            ./enum_after_root.sh --output /tmp/loot
+                        </div>
+                    </div>
+
+                    <div class="bg-panel border border-white/10 p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h4 class="font-display text-lg text-chrome mb-2">HASH_EXTRACTOR.py</h4>
+                                <p class="text-xs text-gray-500 font-mono">Extract and format password hashes</p>
+                            </div>
+                            <span class="px-2 py-1 bg-signalDim border border-signal text-signal text-xs">PYTHON</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Parses /etc/shadow, SAM database, and application configs to extract hashes in hashcat format.</p>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Linux</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Windows</span>
+                            <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">Hashcat Format</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

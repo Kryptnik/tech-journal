@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMELAB_INFRASTRUCTURE // CYBER_JOURNAL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Chakra Petch', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#050505',
+                        panel: '#0a0a0a',
+                        surface: '#111111',
+                        chrome: '#e5e5e5',
+                        acid: '#ccff00',
+                        acidDim: 'rgba(204, 255, 0, 0.1)',
+                        signal: '#ff2a2a',
+                        signalDim: 'rgba(255, 42, 42, 0.1)',
+                        ice: '#00f0ff',
+                        iceDim: 'rgba(0, 240, 255, 0.1)',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px)",
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            cursor: crosshair;
+        }
+        ::selection {
+            background-color: #ccff00;
+            color: #000;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #ccff00; }
+        .clip-notch {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }
+    </style>
+</head>
+<body class="antialiased font-mono">
+    <div class="fixed inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-[0.07] pointer-events-none z-0"></div>
+    <div class="flex min-h-screen relative z-10">
+        <aside class="w-64 fixed h-full border-r border-white/10 bg-void hidden md:flex flex-col z-50">
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-acid text-black flex items-center justify-center font-bold font-display text-xl clip-notch">Σ</div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg tracking-wider text-chrome">CYBER_JOURNAL</h1>
+                        <p class="text-xs text-gray-500 tracking-[0.2em]">BUILD // HACK // LOG</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-6 space-y-8 px-6">
+                <div>
+                    <h3 class="text-xs font-bold text-acid mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="flag" class="w-3 h-3"></i> CTF Writeups
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="index.html#tryhackme" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-acid">TryHackMe</a></li>
+                        <li><a href="index.html#hackthebox" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-acid">HackTheBox</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-ice mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="server" class="w-3 h-3"></i> Homelab
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="homelab-infrastructure.html" class="block py-1 text-chrome pl-2 border-l border-ice">Infrastructure</a></li>
+                        <li><a href="homelab-projects.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Projects</a></li>
+                        <li><a href="homelab-automation.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Automation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-signal mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-3 h-3"></i> Learning
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="study-notes.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-signal">Study Notes</a></li>
+                        <li><a href="tools-scripts.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-signal">Tools & Scripts</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="p-6 border-t border-white/10 text-xs text-gray-600 font-mono">
+                LAST_UPDATE: <span class="text-acid">2026.01.19</span><br>
+                ENTRIES: <span class="text-ice">24</span>
+            </div>
+        </aside>
+        <main class="md:ml-64 flex-1 p-6 md:p-12 max-w-6xl mx-auto space-y-16">
+            <header class="border-b border-white/10 pb-8">
+                <h2 class="font-display text-4xl md:text-5xl text-ice mb-4">HOMELAB_INFRASTRUCTURE</h2>
+                <p class="text-gray-400 text-lg font-mono border-l-2 border-ice pl-4">
+                    Hardware specifications, network architecture, virtualization platform, and storage solutions.
+                </p>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="bg-panel border border-white/10 p-6 text-center">
+                        <div class="text-3xl font-bold text-ice mb-2">3</div>
+                        <div class="text-xs text-gray-500 uppercase">Physical Servers</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6 text-center">
+                        <div class="text-3xl font-bold text-acid mb-2">18</div>
+                        <div class="text-xs text-gray-500 uppercase">VMs/Containers</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6 text-center">
+                        <div class="text-3xl font-bold text-signal mb-2">12TB</div>
+                        <div class="text-xs text-gray-500 uppercase">Total Storage</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6 text-center">
+                        <div class="text-3xl font-bold text-chrome mb-2">128GB</div>
+                        <div class="text-xs text-gray-500 uppercase">Total RAM</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROXMOX CLUSTER -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-ice">01 // PROXMOX_CLUSTER</h3>
+                </div>
+                <div class="bg-panel border border-white/10 p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <!-- Node 1 -->
+                        <div class="bg-surface border border-white/10 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-display text-lg text-chrome">NODE_01</h4>
+                                <div class="w-2 h-2 bg-acid rounded-full animate-pulse"></div>
+                            </div>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between text-gray-400">
+                                    <span>CPU</span>
+                                    <span class="text-white">Intel i7-10700</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>RAM</span>
+                                    <span class="text-white">64GB DDR4</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>STORAGE</span>
+                                    <span class="text-white">2TB NVMe</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>ROLE</span>
+                                    <span class="text-acid">PRIMARY</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Node 2 -->
+                        <div class="bg-surface border border-white/10 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-display text-lg text-chrome">NODE_02</h4>
+                                <div class="w-2 h-2 bg-acid rounded-full animate-pulse"></div>
+                            </div>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between text-gray-400">
+                                    <span>CPU</span>
+                                    <span class="text-white">AMD Ryzen 7 5700X</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>RAM</span>
+                                    <span class="text-white">32GB DDR4</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>STORAGE</span>
+                                    <span class="text-white">1TB NVMe</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>ROLE</span>
+                                    <span class="text-ice">SECONDARY</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Node 3 -->
+                        <div class="bg-surface border border-white/10 p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-display text-lg text-chrome">NODE_03</h4>
+                                <div class="w-2 h-2 bg-acid rounded-full animate-pulse"></div>
+                            </div>
+                            <div class="space-y-2 text-xs font-mono">
+                                <div class="flex justify-between text-gray-400">
+                                    <span>CPU</span>
+                                    <span class="text-white">Intel i5-12400</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>RAM</span>
+                                    <span class="text-white">32GB DDR4</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>STORAGE</span>
+                                    <span class="text-white">1TB SSD</span>
+                                </div>
+                                <div class="flex justify-between text-gray-400">
+                                    <span>ROLE</span>
+                                    <span class="text-ice">SECONDARY</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-iceDim border border-ice p-4">
+                        <h5 class="text-ice text-xs font-display mb-2">CLUSTER_FEATURES</h5>
+                        <ul class="text-gray-400 text-xs space-y-1 font-mono">
+                            <li class="flex items-start gap-2">
+                                <span class="text-ice">></span>
+                                High Availability (HA) with automatic VM migration
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-ice">></span>
+                                Ceph distributed storage for redundancy
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-ice">></span>
+                                Corosync for cluster communication
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-ice">></span>
+                                Shared storage across all nodes
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NETWORK ARCHITECTURE -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-acid">02 // NETWORK_ARCHITECTURE</h3>
+                </div>
+                <div class="bg-panel border border-white/10 p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- VLANs -->
+                        <div>
+                            <h4 class="font-display text-lg text-chrome mb-4">VLAN_SEGMENTATION</h4>
+                            <div class="space-y-3">
+                                <div class="bg-surface border-l-2 border-acid p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-acid font-display text-sm">VLAN_10 // MANAGEMENT</span>
+                                        <span class="text-xs text-gray-500">10.10.10.0/24</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400">Proxmox hosts, switches, firewall</p>
+                                </div>
+                                <div class="bg-surface border-l-2 border-ice p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-ice font-display text-sm">VLAN_20 // PRODUCTION</span>
+                                        <span class="text-xs text-gray-500">10.10.20.0/24</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400">Production services, monitoring</p>
+                                </div>
+                                <div class="bg-surface border-l-2 border-signal p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-signal font-display text-sm">VLAN_30 // SECURITY_LAB</span>
+                                        <span class="text-xs text-gray-500">10.10.30.0/24</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400">Isolated pentesting environment</p>
+                                </div>
+                                <div class="bg-surface border-l-2 border-chrome p-3">
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-chrome font-display text-sm">VLAN_40 // GUEST</span>
+                                        <span class="text-xs text-gray-500">10.10.40.0/24</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400">IoT devices, untrusted endpoints</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Network Devices -->
+                        <div>
+                            <h4 class="font-display text-lg text-chrome mb-4">NETWORK_DEVICES</h4>
+                            <div class="space-y-4">
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i data-lucide="shield" class="w-5 h-5 text-acid"></i>
+                                        <span class="font-display text-chrome">pfSense Firewall</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mb-2">VM on Node_01, 4GB RAM, 2 vCPU</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">VPN</span>
+                                        <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">IDS/IPS</span>
+                                    </div>
+                                </div>
+                                <div class="bg-surface border border-white/10 p-4">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <i data-lucide="network" class="w-5 h-5 text-ice"></i>
+                                        <span class="font-display text-chrome">UniFi Switch</span>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mb-2">24-port managed, VLAN-aware</p>
+                                    <div class="flex gap-2">
+                                        <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">10G Uplink</span>
+                                        <span class="text-xs bg-void border border-white/10 px-2 py-1 text-gray-500">PoE+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STORAGE -->
+            <section class="pb-16">
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-signal">03 // STORAGE_SOLUTIONS</h3>
+                </div>
+                <div class="space-y-6">
+                    <!-- Ceph Storage -->
+                    <div class="bg-panel border border-white/10 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-xl text-chrome">CEPH_DISTRIBUTED_STORAGE</h4>
+                            <span class="px-3 py-1 bg-acidDim border border-acid text-acid text-xs">ACTIVE</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Distributed object storage across all three Proxmox nodes for redundancy and performance.</p>
+                        <div class="grid grid-cols-3 gap-4 mb-4">
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-xl font-bold text-acid mb-1">8TB</div>
+                                <div class="text-xs text-gray-500">Raw Capacity</div>
+                            </div>
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-xl font-bold text-ice mb-1">2.6TB</div>
+                                <div class="text-xs text-gray-500">Usable (3x replication)</div>
+                            </div>
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-xl font-bold text-signal mb-1">67%</div>
+                                <div class="text-xs text-gray-500">Utilization</div>
+                            </div>
+                        </div>
+                        <div class="bg-surface border border-white/10 p-4">
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <span class="text-gray-500">HEALTH</span>
+                                <span class="text-acid">HEALTHY</span>
+                            </div>
+                            <div class="w-full bg-void h-2 border border-white/10">
+                                <div class="bg-acid h-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- NAS -->
+                    <div class="bg-panel border border-white/10 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-display text-xl text-chrome">TRUENAS_CORE</h4>
+                            <span class="px-3 py-1 bg-iceDim border border-ice text-ice text-xs">ACTIVE</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4">Dedicated storage server for media, backups, and shared datasets.</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="text-ice text-xs mb-2">CONFIGURATION</h5>
+                                <div class="space-y-2 text-xs font-mono">
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Pool Type</span>
+                                        <span class="text-white">RAIDZ2</span>
+                                    </div>
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Disks</span>
+                                        <span class="text-white">6x 2TB HDD</span>
+                                    </div>
+                                    <div class="flex justify-between text-gray-400">
+                                        <span>Usable</span>
+                                        <span class="text-white">8TB</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="text-ice text-xs mb-2">SHARES</h5>
+                                <div class="flex gap-2 flex-wrap">
+                                    <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">NFS</span>
+                                    <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">SMB</span>
+                                    <span class="text-xs bg-surface border border-white/10 px-2 py-1 text-gray-500">iSCSI</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

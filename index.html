@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_JOURNAL // HOME</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Chakra Petch', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        void: '#050505',
+                        panel: '#0a0a0a',
+                        surface: '#111111',
+                        chrome: '#e5e5e5',
+                        acid: '#ccff00',
+                        acidDim: 'rgba(204, 255, 0, 0.1)',
+                        signal: '#ff2a2a',
+                        signalDim: 'rgba(255, 42, 42, 0.1)',
+                        ice: '#00f0ff',
+                        iceDim: 'rgba(0, 240, 255, 0.1)',
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px)",
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            cursor: crosshair;
+        }
+
+        ::selection {
+            background-color: #ccff00;
+            color: #000;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #ccff00; }
+
+        .clip-notch {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+        }
+
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #ccff00;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #ff2a2a;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(12px, 9999px, 52px, 0); }
+            20% { clip: rect(67px, 9999px, 21px, 0); }
+            100% { clip: rect(12px, 9999px, 52px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(2px, 9999px, 82px, 0); }
+            20% { clip: rect(17px, 9999px, 1px, 0); }
+            100% { clip: rect(2px, 9999px, 82px, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased font-mono">
+
+    <!-- Background Grid -->
+    <div class="fixed inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-[0.07] pointer-events-none z-0"></div>
+
+    <div class="flex min-h-screen relative z-10">
+        
+        <!-- SIDEBAR -->
+        <aside class="w-64 fixed h-full border-r border-white/10 bg-void hidden md:flex flex-col z-50">
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-acid text-black flex items-center justify-center font-bold font-display text-xl clip-notch">Σ</div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg tracking-wider text-chrome">CYBER_JOURNAL</h1>
+                        <p class="text-xs text-gray-500 tracking-[0.2em]">BUILD // HACK // LOG</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-6 space-y-8 px-6">
+                
+                <div>
+                    <h3 class="text-xs font-bold text-acid mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="flag" class="w-3 h-3"></i> CTF Writeups
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="index.html#tryhackme" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-acid">TryHackMe</a></li>
+                        <li><a href="index.html#hackthebox" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-acid">HackTheBox</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold text-ice mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="server" class="w-3 h-3"></i> Homelab
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="homelab-infrastructure.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Infrastructure</a></li>
+                        <li><a href="homelab-projects.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Projects</a></li>
+                        <li><a href="homelab-automation.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-ice">Automation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-xs font-bold text-signal mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-3 h-3"></i> Learning
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="study-notes.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-signal">Study Notes</a></li>
+                        <li><a href="tools-scripts.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all duration-200 border-l border-transparent hover:border-signal">Tools & Scripts</a></li>
+                    </ul>
+                </div>
+
+            </nav>
+
+            <div class="p-6 border-t border-white/10 text-xs text-gray-600 font-mono">
+                LAST_UPDATE: <span class="text-acid">2026.01.19</span><br>
+                ENTRIES: <span class="text-ice">24</span>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="md:ml-64 flex-1 p-6 md:p-12 max-w-6xl mx-auto space-y-16">
+            
+            <!-- HERO -->
+            <header class="border-b border-white/10 pb-12">
+                <h2 class="font-display text-4xl md:text-6xl text-chrome mb-4 glitch-text" data-text="CYBER_JOURNAL">CYBER_JOURNAL</h2>
+                <p class="text-gray-400 max-w-2xl text-lg font-mono border-l-2 border-acid pl-4">
+                    Documentation of penetration testing exercises, CTF challenges, homelab builds, and security research.
+                </p>
+            </header>
+
+            <!-- QUICK STATS -->
+            <section>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-panel border border-white/10 p-6 text-center hover:border-acid transition-all">
+                        <div class="text-3xl font-bold text-acid mb-2">47</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">HTB Boxes</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6 text-center hover:border-ice transition-all">
+                        <div class="text-3xl font-bold text-ice mb-2">128</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">THM Rooms</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6 text-center hover:border-signal transition-all">
+                        <div class="text-3xl font-bold text-signal mb-2">15</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">Lab Projects</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6 text-center hover:border-chrome transition-all">
+                        <div class="text-3xl font-bold text-chrome mb-2">32</div>
+                        <div class="text-xs text-gray-500 uppercase tracking-wider">Custom Scripts</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-acid">// RECENT_ACTIVITY</h3>
+                    <span class="text-xs text-gray-600 font-mono">LAST_7_DAYS</span>
+                </div>
+
+                <div class="space-y-4">
+                    
+                    <a href="index.html#tryhackme" class="block bg-panel border border-white/10 p-6 hover:border-acid transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="flag" class="w-4 h-4 text-acid"></i>
+                                <span class="font-display text-lg text-chrome">TryHackMe: Advent of Cyber Day 12</span>
+                            </div>
+                            <span class="text-xs text-gray-500">2026.01.19</span>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono">SQL injection writeup completed → SQLi, MySQL, Burp Suite</p>
+                    </a>
+
+                    <a href="homelab-projects.html" class="block bg-panel border border-white/10 p-6 hover:border-ice transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="server" class="w-4 h-4 text-ice"></i>
+                                <span class="font-display text-lg text-chrome">Homelab: Security Monitoring Stack</span>
+                            </div>
+                            <span class="text-xs text-gray-500">2026.01.18</span>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono">Deployed ELK stack for centralized logging → Elasticsearch, Logstash, Kibana</p>
+                    </a>
+
+                    <a href="tools-scripts.html" class="block bg-panel border border-white/10 p-6 hover:border-signal transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="code" class="w-4 h-4 text-signal"></i>
+                                <span class="font-display text-lg text-chrome">New Script: Auto Recon Tool</span>
+                            </div>
+                            <span class="text-xs text-gray-500">2026.01.17</span>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono">Automated reconnaissance script using nmap and gobuster → Python</p>
+                    </a>
+
+                    <a href="study-notes.html" class="block bg-panel border border-white/10 p-6 hover:border-chrome transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="book-open" class="w-4 h-4 text-chrome"></i>
+                                <span class="font-display text-lg text-chrome">Study Notes: Active Directory Exploitation</span>
+                            </div>
+                            <span class="text-xs text-gray-500">2026.01.16</span>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono">Kerberoasting and AS-REP roasting techniques documented</p>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- FEATURED SECTIONS -->
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-ice">// EXPLORE</h3>
+                    <span class="text-xs text-gray-600 font-mono">SECTIONS</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Homelab Infrastructure -->
+                    <a href="homelab-infrastructure.html" class="bg-panel border border-white/10 p-8 hover:border-ice transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-iceDim border border-ice flex items-center justify-center">
+                                <i data-lucide="server" class="w-6 h-6 text-ice"></i>
+                            </div>
+                            <h4 class="font-display text-xl text-chrome">INFRASTRUCTURE</h4>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono mb-4">
+                            Proxmox cluster, network architecture, storage solutions, and virtualization setup.
+                        </p>
+                        <div class="text-xs text-ice flex items-center gap-2 group-hover:gap-3 transition-all">
+                            VIEW_DETAILS
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </a>
+
+                    <!-- Homelab Projects -->
+                    <a href="homelab-projects.html" class="bg-panel border border-white/10 p-8 hover:border-ice transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-iceDim border border-ice flex items-center justify-center">
+                                <i data-lucide="box" class="w-6 h-6 text-ice"></i>
+                            </div>
+                            <h4 class="font-display text-xl text-chrome">PROJECTS</h4>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono mb-4">
+                            Security lab, monitoring stack, honeypots, and experimental deployments.
+                        </p>
+                        <div class="text-xs text-ice flex items-center gap-2 group-hover:gap-3 transition-all">
+                            VIEW_DETAILS
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </a>
+
+                    <!-- Automation -->
+                    <a href="homelab-automation.html" class="bg-panel border border-white/10 p-8 hover:border-acid transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-acidDim border border-acid flex items-center justify-center">
+                                <i data-lucide="git-branch" class="w-6 h-6 text-acid"></i>
+                            </div>
+                            <h4 class="font-display text-xl text-chrome">AUTOMATION</h4>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono mb-4">
+                            Ansible playbooks, Docker Compose stacks, backup scripts, and CI/CD pipelines.
+                        </p>
+                        <div class="text-xs text-acid flex items-center gap-2 group-hover:gap-3 transition-all">
+                            VIEW_DETAILS
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </a>
+
+                    <!-- Study Notes -->
+                    <a href="study-notes.html" class="bg-panel border border-white/10 p-8 hover:border-signal transition-all group">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-signalDim border border-signal flex items-center justify-center">
+                                <i data-lucide="book-open" class="w-6 h-6 text-signal"></i>
+                            </div>
+                            <h4 class="font-display text-xl text-chrome">STUDY_NOTES</h4>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono mb-4">
+                            Security concepts, exam prep, techniques, vulnerabilities, and methodology notes.
+                        </p>
+                        <div class="text-xs text-signal flex items-center gap-2 group-hover:gap-3 transition-all">
+                            VIEW_DETAILS
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </a>
+
+                    <!-- Tools & Scripts -->
+                    <a href="tools-scripts.html" class="bg-panel border border-white/10 p-8 hover:border-chrome transition-all group col-span-1 md:col-span-2">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-12 bg-white/10 border border-chrome flex items-center justify-center">
+                                <i data-lucide="terminal" class="w-6 h-6 text-chrome"></i>
+                            </div>
+                            <h4 class="font-display text-xl text-chrome">TOOLS_&_SCRIPTS</h4>
+                        </div>
+                        <p class="text-sm text-gray-400 font-mono mb-4">
+                            Custom utilities, automation scripts, reconnaissance tools, and exploit helpers.
+                        </p>
+                        <div class="text-xs text-chrome flex items-center gap-2 group-hover:gap-3 transition-all">
+                            VIEW_ARSENAL
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMELAB_AUTOMATION // CYBER_JOURNAL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { display: ['Chakra Petch', 'sans-serif'], mono: ['Share Tech Mono', 'monospace'] },
+                    colors: {
+                        void: '#050505', panel: '#0a0a0a', surface: '#111111', chrome: '#e5e5e5',
+                        acid: '#ccff00', acidDim: 'rgba(204, 255, 0, 0.1)',
+                        signal: '#ff2a2a', signalDim: 'rgba(255, 42, 42, 0.1)',
+                        ice: '#00f0ff', iceDim: 'rgba(0, 240, 255, 0.1)',
+                    },
+                    backgroundImage: { 'grid-pattern': "linear-gradient(to right, #222 1px, transparent 1px), linear-gradient(to bottom, #222 1px, transparent 1px)" },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #e5e5e5; cursor: crosshair; }
+        ::selection { background-color: #ccff00; color: #000; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #ccff00; }
+        .clip-notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%); }
+        .syntax-keyword { color: #ff2a2a; }
+        .syntax-string { color: #ccff00; }
+        .syntax-comment { color: #666; font-style: italic; }
+    </style>
+</head>
+<body class="antialiased font-mono">
+    <div class="fixed inset-0 bg-grid-pattern bg-[size:40px_40px] opacity-[0.07] pointer-events-none z-0"></div>
+    <div class="flex min-h-screen relative z-10">
+        <aside class="w-64 fixed h-full border-r border-white/10 bg-void hidden md:flex flex-col z-50">
+            <div class="p-6 border-b border-white/10">
+                <a href="index.html" class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-acid text-black flex items-center justify-center font-bold font-display text-xl clip-notch">Σ</div>
+                    <div>
+                        <h1 class="font-display font-bold text-lg tracking-wider text-chrome">CYBER_JOURNAL</h1>
+                        <p class="text-xs text-gray-500 tracking-[0.2em]">BUILD // HACK // LOG</p>
+                    </div>
+                </a>
+            </div>
+            <nav class="flex-1 overflow-y-auto py-6 space-y-8 px-6">
+                <div>
+                    <h3 class="text-xs font-bold text-acid mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="flag" class="w-3 h-3"></i> CTF Writeups
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="index.html#tryhackme" class="block py-1 hover:text-chrome hover:pl-2 transition-all">TryHackMe</a></li>
+                        <li><a href="index.html#hackthebox" class="block py-1 hover:text-chrome hover:pl-2 transition-all">HackTheBox</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-ice mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="server" class="w-3 h-3"></i> Homelab
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="homelab-infrastructure.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Infrastructure</a></li>
+                        <li><a href="homelab-projects.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Projects</a></li>
+                        <li><a href="homelab-automation.html" class="block py-1 text-chrome pl-2 border-l border-ice">Automation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-signal mb-4 uppercase tracking-widest flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-3 h-3"></i> Learning
+                    </h3>
+                    <ul class="space-y-1 text-sm text-gray-500">
+                        <li><a href="study-notes.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Study Notes</a></li>
+                        <li><a href="tools-scripts.html" class="block py-1 hover:text-chrome hover:pl-2 transition-all">Tools & Scripts</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <div class="p-6 border-t border-white/10 text-xs text-gray-600 font-mono">
+                LAST_UPDATE: <span class="text-acid">2026.01.19</span><br>
+                ENTRIES: <span class="text-ice">24</span>
+            </div>
+        </aside>
+        <main class="md:ml-64 flex-1 p-6 md:p-12 max-w-6xl mx-auto space-y-16">
+            <header class="border-b border-white/10 pb-8">
+                <h2 class="font-display text-4xl md:text-5xl text-acid mb-4">HOMELAB_AUTOMATION</h2>
+                <p class="text-gray-400 text-lg font-mono border-l-2 border-acid pl-4">
+                    Ansible playbooks, Docker Compose stacks, backup automation, and infrastructure as code.
+                </p>
+            </header>
+            <section>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-acid mb-1">24</div>
+                        <div class="text-xs text-gray-500">Ansible Playbooks</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-ice mb-1">16</div>
+                        <div class="text-xs text-gray-500">Docker Stacks</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-signal mb-1">8</div>
+                        <div class="text-xs text-gray-500">Cron Jobs</div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-4 text-center">
+                        <div class="text-2xl font-bold text-chrome mb-1">3</div>
+                        <div class="text-xs text-gray-500">CI/CD Pipelines</div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-acid">01 // ANSIBLE_PLAYBOOKS</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-4">VM_PROVISIONING</h4>
+                        <p class="text-gray-400 text-sm mb-4">Automated deployment and configuration of new VMs on Proxmox cluster.</p>
+                        <div class="bg-[#0d0d0d] border border-gray-800">
+                            <div class="bg-[#1a1a1a] border-b border-gray-800 px-4 py-2 flex justify-between items-center">
+                                <span class="text-xs font-mono text-gray-500">provision_vm.yml</span>
+                            </div>
+                            <div class="p-4 overflow-x-auto">
+                                <pre class="font-mono text-xs text-gray-300"><code><span class="syntax-comment"># Provision new VM on Proxmox</span>
+<span class="syntax-keyword">- name:</span> <span class="syntax-string">Deploy VM</span>
+  <span class="syntax-keyword">hosts:</span> proxmox
+  <span class="syntax-keyword">tasks:</span>
+    <span class="syntax-keyword">- name:</span> <span class="syntax-string">Create VM</span>
+      <span class="syntax-keyword">proxmox_kvm:</span>
+        <span class="syntax-keyword">api_host:</span> <span class="syntax-string">pve.local</span>
+        <span class="syntax-keyword">node:</span> <span class="syntax-string">node01</span>
+        <span class="syntax-keyword">name:</span> <span class="syntax-string">security-lab-01</span>
+        <span class="syntax-keyword">memory:</span> <span class="syntax-string">4096</span>
+        <span class="syntax-keyword">cores:</span> <span class="syntax-string">2</span></code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-4">SYSTEM_HARDENING</h4>
+                        <p class="text-gray-400 text-sm mb-4">Security configuration playbook for new Linux systems.</p>
+                        <ul class="text-xs space-y-2 font-mono text-gray-400">
+                            <li class="flex items-start gap-2">
+                                <span class="text-acid">></span>
+                                Disable root SSH login
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-acid">></span>
+                                Configure firewall (UFW/iptables)
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-acid">></span>
+                                Install fail2ban
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-acid">></span>
+                                Configure automatic updates
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-ice">02 // DOCKER_COMPOSE_STACKS</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-chrome mb-3">MONITORING_STACK</h4>
+                        <p class="text-xs text-gray-400 mb-3">Prometheus, Grafana, Node Exporter, cAdvisor</p>
+                        <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                            docker-compose up -d monitoring
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-chrome mb-3">ELK_STACK</h4>
+                        <p class="text-xs text-gray-400 mb-3">Elasticsearch, Logstash, Kibana for logging</p>
+                        <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                            docker-compose up -d elk
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-chrome mb-3">MEDIA_STACK</h4>
+                        <p class="text-xs text-gray-400 mb-3">Jellyfin, Radarr, Sonarr, Prowlarr</p>
+                        <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                            docker-compose up -d media
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-chrome mb-3">SECURITY_TOOLS</h4>
+                        <p class="text-xs text-gray-400 mb-3">Vaultwarden, Authelia, fail2ban</p>
+                        <div class="bg-surface border border-white/10 p-3 text-xs font-mono text-gray-400">
+                            docker-compose up -d security
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-signal">03 // BACKUP_AUTOMATION</h3>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-4">PROXMOX_BACKUP_SERVER</h4>
+                        <p class="text-gray-400 text-sm mb-4">Automated VM backups with retention policies and deduplication.</p>
+                        <div class="grid grid-cols-3 gap-4">
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-lg font-bold text-signal mb-1">DAILY</div>
+                                <div class="text-xs text-gray-500">Full VMs</div>
+                            </div>
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-lg font-bold text-acid mb-1">30 DAYS</div>
+                                <div class="text-xs text-gray-500">Retention</div>
+                            </div>
+                            <div class="bg-surface border border-white/10 p-3 text-center">
+                                <div class="text-lg font-bold text-ice mb-1">2.4TB</div>
+                                <div class="text-xs text-gray-500">Backup Size</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-panel border border-white/10 p-6">
+                        <h4 class="font-display text-lg text-chrome mb-4">RESTIC_BACKUPS</h4>
+                        <p class="text-gray-400 text-sm mb-4">Encrypted, deduplicated backups to remote storage (B2, S3).</p>
+                        <div class="bg-surface border border-white/10 p-4 font-mono text-xs">
+                            <code class="text-gray-300">
+                                <span class="syntax-comment"># Automated via cron</span><br>
+                                0 2 * * * /usr/local/bin/restic backup /mnt/important-data
+                            </code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="pb-16">
+                <div class="flex items-end justify-between border-b border-white/10 pb-4 mb-8">
+                    <h3 class="font-display text-2xl text-chrome">04 // CI/CD_PIPELINES</h3>
+                </div>
+                <div class="bg-panel border border-white/10 p-6">
+                    <h4 class="font-display text-lg text-chrome mb-4">GITEA_+_DRONE_CI</h4>
+                    <p class="text-gray-400 text-sm mb-4">Self-hosted Git and CI/CD for homelab projects and scripts.</p>
+                    <div class="space-y-3">
+                        <div class="bg-surface border border-white/10 p-4">
+                            <h5 class="text-acid text-xs mb-2">AUTOMATED_WORKFLOWS</h5>
+                            <ul class="text-xs space-y-1 text-gray-400">
+                                <li>• Lint and test scripts on commit</li>
+                                <li>• Build Docker images and push to registry</li>
+                                <li>• Deploy to staging/production automatically</li>
+                                <li>• Run security scans (Trivy, Snyk)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
